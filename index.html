@@ -192,12 +192,38 @@
             <p>Fuente: <a href="https://www.numbeo.com/cost-of-living/">Numbeo</a>, consultado en diciembre de 2026.</p>
         </section>       
         <section id="comparte">
-            <h2>Comparte tu lifehack</h2>    
+            <h2>Comparte tu lifehack</h2>  
+                        <p>¿Conoces un truco para viajar más barato? Cuéntanoslo.</p>
+            <form id="form-comparte">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" required>
+
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" required>
+
+                <label for="categoria">Categoría</label>
+                <select id="categoria" required>
+                    <option value="">Elige una categoría</option>
+                    <option value="ahorro">Ahorro</option>
+                    <option value="alojamiento">Alojamiento</option>
+                    <option value="transporte">Transporte</option>
+                    <option value="documentos">Documentos</option>
+                    <option value="locales">Consejos locales</option>
+                </select>
+
+                <label for="truco">Tu lifehack</label>
+                <textarea id="truco" rows="5" required></textarea>
+
+                <button type="submit" class="boton">Enviar lifehack</button>
+            </form>
+            <p id="mensaje-form"></p>  
         </section>
     </main>
 
-    <footer>
-        <p>TravelHack 2026</p>
-    </footer>
+<footer class="pie">
+    <p>&copy; 2026 TravelHack. Proyecto de Lenguajes de Marcas, ASIR.</p>
+    <p>Creado por Manuel Sancho</p>
+    <p>Precios: <a href="https://www.numbeo.com/cost-of-living/">Numbeo</a>. Cambio de moneda: <a href="https://frankfurter.dev/">Frankfurter</a>.</p>
+</footer>
 </body>
 </html>
