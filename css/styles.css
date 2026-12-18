@@ -26,6 +26,16 @@
     --sombra: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
+/* ===== MODO OSCURO ===== */
+body.oscuro {
+    --color-fondo: #121212;
+    --color-caja: #1E1E1E;
+    --color-texto: #EEEEEE;
+    --color-titulo: #C5CAE9;
+    --color-borde: #616161;
+    --color-primario-claro: #303F9F;
+}
+
 /* ===== RESET ===== */
 * {
     margin: 0;
