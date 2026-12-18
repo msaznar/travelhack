@@ -4,6 +4,8 @@
     --color-primario-oscuro: #303F9F;
     --color-primario-claro: #C5CAE9;
     --color-acento: #FF9800;
+    --color-acento-claro: #FFB74D;
+    --color-texto-boton: #212121;
     --color-titulo: #303F9F;
     --color-texto: #212121;
     --color-borde: #BDBDBD;
@@ -56,4 +58,157 @@ section {
 
 a {
     color: var(--color-titulo);
+}
+/* ===== HEADER ===== */
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-s);
+    padding: var(--espacio-s) var(--espacio-m);
+    background-color: var(--color-caja);
+    box-shadow: var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-s);
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.menu {
+    display: none;
+    width: 100%;
+}
+
+.menu.abierto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-s);
+}
+
+.menu ul {
+    list-style: none;
+    width: 100%;
+}
+
+.menu a {
+    display: block;
+    padding: 0.75rem;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.3s;
+}
+
+.menu a:hover {
+    background-color: var(--color-primario-claro);
+}
+
+.menu a.activo {
+    border-bottom-color: var(--color-acento);
+    font-weight: bold;
+}
+
+/* ===== BOTONES ===== */
+button, .boton {
+    display: inline-block;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding: var(--espacio-s) var(--espacio-m);
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--color-titulo);
+    background-color: var(--color-caja);
+    border: 2px solid var(--color-primario);
+    border-radius: var(--radio);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: var(--color-primario-claro);
+}
+
+.boton {
+    color: var(--color-texto-boton);
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+    text-decoration: none;
+}
+
+.boton:hover {
+    background-color: var(--color-acento-claro);
+    transform: scale(1.05);
+}
+
+/* ===== TARJETA DE EMBARQUE ===== */
+#inicio {
+    background: linear-gradient(to right, var(--color-primario-oscuro), var(--color-primario));
+}
+
+.embarque {
+    display: flex;
+    flex-direction: column;
+    max-width: 60rem;
+    margin: 0 auto;
+    background-color: var(--color-caja);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    animation: aparecer 1s;
+}
+
+.embarque-datos {
+    padding: var(--espacio-l);
+}
+
+.embarque-talon {
+    padding: var(--espacio-l);
+    text-align: center;
+    border-top: 3px dashed var(--color-borde);
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ESCRITORIO ===== */
+@media (min-width: 768px) {
+    #btn-menu {
+        display: none;
+    }
+
+    .menu {
+        display: flex;
+        gap: var(--espacio-s);
+        align-items: center;
+        width: auto;
+    }
+
+    .menu ul {
+        display: flex;
+        width: auto;
+    }
+
+    .embarque {
+        flex-direction: row;
+    }
+
+    .embarque-datos {
+        width: 70%;
+    }
+
+    .embarque-talon {
+        width: 30%;
+        border-top: none;
+        border-left: 3px dashed var(--color-borde);
+    }
 }
