@@ -59,7 +59,7 @@
                 </select>
                 <button type="submit" class="boton">Convertir</button>
             </form>
-            <p id="resultado" aria-live="polite">Elige un país para ver el cambio.</p>
+            <p id="resultado">Elige un país para ver el cambio.</p>
         </section>
 
         <section id="lifehacks">
@@ -67,22 +67,67 @@
             <div class="lifehacks-zona">
                 <aside class="filtros">
                     <label for="buscador">Buscar un lifehack</label>
-                    <input type="search" id="buscador" placeholder="Ej.:tren,hostal...">
+                    <input type="text" id="buscador">
                     <div class="categorias">
-                        <button type="button" class="categoria activa" data-categoria="todas">Todas</button>
-                        <button type="button" class="categoria" data-categoria="ahorro">Ahorro</button>
-                        <button type="button" class="categoria" data-categoria="alojamiento">Alojamiento</button>
-                        <button type="button" class="categoria" data-categoria="transporte">Transporte</button>
-                        <button type="button" class="categoria" data-categoria="documentos">Documentos</button>
-                        <button type="button" class="categoria" data-categoria="locales">Consejos locales</button>
+                        <button type="button" class="categoria activa">Todas</button>
+                        <button type="button" class="categoria">Ahorro</button>
+                        <button type="button" class="categoria">Alojamiento</button>
+                        <button type="button" class="categoria">Transporte</button>
+                        <button type="button" class="categoria">Documentos</button>
+                        <button type="button" class="categoria">Consejos locales</button>
                     </div>
                 </aside>
                 <div class="tarjetas" id="tarjetas">
-                    <article class="tarjeta" data-categoria="ahorro">
-                        <span class="icono" aria-hidden="true">💳</span>
+                    <article class="tarjeta ahorro">
+                        <span class="icono">💳</span>
                         <h3>Paga en la moneda local</h3>
                         <p>Si el datáfono te pregunta, elige la moneda del país y no euros: el cambio suele salir mejor.</p>
                     </article>  
+                    <article class="tarjeta alojamiento">
+                        <span class="icono">🛏️</span>
+                        <h3>Elige un hostal con cocina</h3>
+                        <p>Cocinar una comida al día te ahorra mucho dinero en restaurantes.</p>
+                    </article>
+                    <article class="tarjeta ahorro">
+                        <span class="icono">🍽️</span>
+                        <h3>Come fuerte a mediodía</h3>
+                        <p>Muchos restaurantes tienen un menú de mediodía más barato que cenar a la carta.</p>
+                    </article>
+                    <article class="tarjeta alojamiento">
+                        <span class="icono">🚇</span>
+                        <h3>Duerme fuera del centro</h3>
+                        <p>Busca cerca de una parada de metro: suele ser más barato y llegas igual de bien.</p>
+                    </article>
+                    <article class="tarjeta transporte">
+                        <span class="icono">🌙</span>
+                        <h3>Viaja de noche</h3>
+                        <p>Con un bus o tren nocturno te ahorras una noche de alojamiento y ganas un día.</p>
+                    </article>
+                    <article class="tarjeta transporte">
+                        <span class="icono">🚆</span>
+                        <h3>Interrail con tarifa joven</h3>
+                        <p>Si tienes 27 años o menos al empezar el viaje, el pase te sale más barato.</p>
+                    </article>
+                    <article class="tarjeta documentos">
+                        <span class="icono">🏥</span>
+                        <h3>Llévate la Tarjeta Sanitaria Europea</h3>
+                        <p>Es gratis y te cubre en la sanidad pública de la UE, pero no sustituye a un seguro de viaje.</p>
+                    </article>
+                    <article class="tarjeta documentos">
+                        <span class="icono">🛂</span>
+                        <h3>Reino Unido: el DNI no basta</h3>
+                        <p>Necesitas pasaporte en vigor y pedir la autorización ETA antes de viajar.</p>
+                    </article>
+                    <article class="tarjeta locales">
+                        <span class="icono">💬</span>
+                        <h3>Pregunta en la recepción</h3>
+                        <p>La gente del hostal conoce los sitios buenos y baratos que no salen en las guías.</p>
+                    </article>
+                    <article class="tarjeta locales">
+                        <span class="icono">📍</span>
+                        <h3>Aléjate dos calles</h3>
+                        <p>Los restaurantes pegados a un monumento suelen ser más caros. Camina un poco y compara.</p>
+                    </article>                  
                 </div> 
             </div>
         </section>
