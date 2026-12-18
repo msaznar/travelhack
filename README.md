@@ -95,6 +95,26 @@ Todo el código está en `js/main.js`, separado por bloques. Las dos páginas us
 - **Buscador y filtros:** la función `filtrar()` recorre las tarjetas y deja a la vista las que coinciden con el texto y con la categoría. También actualiza el contador.
 - **Formulario:** al enviarlo, `preventDefault()` evita que la página se recargue. Después sale el mensaje de gracias y se vacían los campos.
 
+## Comprobaciones
+
+### Validador W3C
+El HTML y el CSS no tienen errores.
+
+![Validación de index.html](assets/w3c-index.png)
+
+![Validación de en.html](assets/w3c-en.png)
+
+![Validación del CSS](assets/w3c-css.png)
+
+### Navegadores
+He probado la web en Chrome, Edge y Firefox.
+
+![La web en Chrome](assets/navegador-chrome.png)
+
+![La web en Edge](assets/navegador-edge.png)
+
+![La web en Firefox](assets/navegador-firefox.png)
+
 ## Estructura del proyecto
 
 ```
@@ -130,7 +150,7 @@ He aprendido a publicar una web y a utilizar el CSS. También he usado algunas c
 
 He usado estas herramientas:
 
-**Gemini**
+**Claude**
 - Entender el enunciado y planificar los pasos.
 - Dar ideas de temática, nombre, API y distribución de la página.
 - Proponer el código HTML, CSS y JavaScript por bloques, con explicaciones.
