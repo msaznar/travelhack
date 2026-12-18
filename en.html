@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lifehacks for travelling around Europe on a low budget">
+    <title>TravelHack | Travel around Europe for less</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="cabecera">
+        <a href="#inicio" class="logo"><img src="assets/logo.svg" alt="TravelHack logo" width="48" height="48"> TravelHack</a>
+        <button type="button"   id="btn-menu">Menu</button>
+
+        <nav id="menu" class="menu">
+            <ul>
+                <li><a href="#inicio" class="activo">Home</a></li>
+                <li><a href="#conversor">Converter</a></li>
+                <li><a href="#lifehacks">Lifehacks</a></li>
+                <li><a href="#precios">Prices</a></li>
+                <li><a href="#comparte">Share</a></li>
+            </ul>
+            <button type="button" id="btn-tema">Dark mode</button>
+            <a href="index.html" id="btn-idioma">ES</a>
+        </nav>
+    </header>
+    <main>
+        <section id="inicio">
+            <div class="embarque">
+                <div class="embarque-datos">
+                    <h1>Europe fits your budget</h1>
+                    <p>Tips to travel more and spend less.</p>
+                    <p><strong>From:</strong> home</p>
+                    <p><strong>To:</strong> Europe</p>
+                </div>
+                <div class="embarque-talon">
+                    <p><strong>Budget:</strong> low</p>
+                    <a href="#lifehacks" class="boton">See lifehacks</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="conversor">
+            <h2>How much is your money worth?</h2>
+            <form id="form-conversor">
+                <label for="cantidad">Amount in euros</label>
+                <input type="number" id="cantidad" min="1" value="10" required>
+                <label for="moneda">Destination country</label>
+                <select id="moneda" required>
+                    <option value="">Choose a country</option>
+                    <option value="GBP">United Kingdom (pound)</option>
+                    <option value="CHF">Switzerland (franc)</option>
+                    <option value="CZK">Czechia (koruna)</option>
+                    <option value="PLN">Poland (zloty)</option>
+                    <option value="HUF">Hungary (forint)</option>
+                    <option value="SEK">Sweden (krona)</option>
+                </select>
+                <button type="submit" class="boton">Convert</button>
+            </form>
+            <p id="resultado">Choose a country to see the exchange rate.</p>
+        </section>
+
+        <section id="lifehacks">
+            <h2>Travel lifehacks</h2>
+            <div class="lifehacks-zona">
+                <aside class="filtros">
+                    <label for="buscador">Search for a lifehack</label>
+                    <input type="text" id="buscador">
+                    <div class="categorias">
+                        <button type="button" class="categoria activa" value="todas">All</button>
+                        <button type="button" class="categoria" value="ahorro">Saving</button>
+                        <button type="button" class="categoria" value="alojamiento">Accommodation</button>
+                        <button type="button" class="categoria" value="transporte">Transport</button>
+                        <button type="button" class="categoria" value="documentos">Documents</button>
+                        <button type="button" class="categoria" value="locales">Local tips</button>
+                    </div>
+                    <p id="contador">Lifehacks found: 10</p>
+                </aside>
+                <div class="tarjetas" id="tarjetas">
+                    <article class="tarjeta ahorro">
+                        <span class="icono">💳</span>
+                        <h3>Pay in the local currency</h3>
+                        <p>If the card machine asks, choose the local currency and not euros: the rate is usually better.</p>
+                    </article>
+                    <article class="tarjeta alojamiento">
+                        <span class="icono">🛏️</span>
+                        <h3>Choose a hostel with a kitchen</h3>
+                        <p>Cooking one meal a day saves you a lot of money on restaurants.</p>
+                    </article>
+                    <article class="tarjeta ahorro">
+                        <span class="icono">🍽️</span>
+                        <h3>Have a big lunch</h3>
+                        <p>Many restaurants have a lunch menu that is cheaper than dinner à la carte.</p>
+                    </article>
+                    <article class="tarjeta alojamiento">
+                        <span class="icono">🚇</span>
+                        <h3>Sleep outside the centre</h3>
+                        <p>Look near a metro station: it is usually cheaper and just as easy to get around.</p>
+                    </article>
+                    <article class="tarjeta transporte">
+                        <span class="icono">🌙</span>
+                        <h3>Travel at night</h3>
+                        <p>With a night bus or train you save one night of accommodation and gain a day.</p>
+                    </article>
+                    <article class="tarjeta transporte">
+                        <span class="icono">🚆</span>
+                        <h3>Interrail with a youth pass</h3>
+                        <p>If you are 27 or younger when you start your trip, the pass is cheaper.</p>
+                    </article>
+                    <article class="tarjeta documentos">
+                        <span class="icono">🏥</span>
+                        <h3>Take your European Health Insurance Card</h3>
+                        <p>It is free and covers you in public healthcare in the EU, but it does not replace travel insurance.</p>
+                    </article>
+                    <article class="tarjeta documentos">
+                        <span class="icono">🛂</span>
+                        <h3>United Kingdom: an ID card is not enough</h3>
+                        <p>You need a valid passport and to apply for an ETA before you travel.</p>
+                    </article>
+                    <article class="tarjeta locales">
+                        <span class="icono">💬</span>
+                        <h3>Ask at reception</h3>
+                        <p>Hostel staff know the good, cheap places that are not in the guidebooks.</p>
+                    </article>
+                    <article class="tarjeta locales">
+                        <span class="icono">📍</span>
+                        <h3>Walk two streets away</h3>
+                        <p>Restaurants next to a monument are usually more expensive. Walk a little and compare.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="precios">
+            <h2>Prices by country</h2>
+            <p>Approximate average prices in euros, to help you work out your daily budget.</p>
+            <div class="tabla-zona">
+                <table>
+                    <caption>What daily life costs</caption>
+                    <tr>
+                        <th>Country</th>
+                        <th>Currency</th>
+                        <th>Coffee</th>
+                        <th>Transport ticket</th>
+                        <th>Cheap meal</th>
+                    </tr>
+                    <tr>
+                        <td>United Kingdom</td>
+                        <td>Pound</td>
+                        <td>€4.50</td>
+                        <td>€3.60</td>
+                        <td>€19</td>
+                    </tr>
+                    <tr>
+                        <td>Switzerland</td>
+                        <td>Franc</td>
+                        <td>€5.60</td>
+                        <td>€3.80</td>
+                        <td>€27</td>
+                    </tr>
+                    <tr>
+                        <td>Czechia</td>
+                        <td>Czech koruna</td>
+                        <td>€3.00</td>
+                        <td>€1.10</td>
+                        <td>€8</td>
+                    </tr>
+                    <tr>
+                        <td>Poland</td>
+                        <td>Zloty</td>
+                        <td>€3.30</td>
+                        <td>€1.00</td>
+                        <td>€9</td>
+                    </tr>
+                                        <tr>
+                        <td>Hungary</td>
+                        <td>Forint</td>
+                        <td>€2.60</td>
+                        <td>€1.30</td>
+                        <td>€11</td>
+                    </tr>
+                    <tr>
+                        <td>Sweden</td>
+                        <td>Swedish krona</td>
+                        <td>€4.20</td>
+                        <td>€3.30</td>
+                        <td>€13</td>
+                    </tr>
+                </table>
+            </div>
+            <p>Source: <a href="https://www.numbeo.com/cost-of-living/">Numbeo</a>, checked in December 2026.</p>
+        </section>
+        <section id="comparte">
+            <h2>Share your lifehack</h2>
+                        <p>Do you know a trick to travel cheaper? Tell us.</p>
+            <form id="form-comparte">
+                <label for="nombre">Name</label>
+                <input type="text" id="nombre" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <label for="categoria">Category</label>
+                <select id="categoria" required>
+                    <option value="">Choose a category</option>
+                    <option value="ahorro">Saving</option>
+                    <option value="alojamiento">Accommodation</option>
+                    <option value="transporte">Transport</option>
+                    <option value="documentos">Documents</option>
+                    <option value="locales">Local tips</option>
+                </select>
+
+                <label for="truco">Your lifehack</label>
+                <textarea id="truco" rows="5" required></textarea>
+
+                <button type="submit" class="boton">Send lifehack</button>
+            </form>
+            <p id="mensaje-form"></p>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>&copy; 2026 TravelHack. Markup Languages project, ASIR.</p>
+        <p>Created by Manuel Sancho</p>
+        <p>Prices: <a href="https://www.numbeo.com/cost-of-living/">Numbeo</a>. Exchange rates: <a href="https://frankfurter.dev/">Frankfurter</a>.</p>
+    </footer>
+</body>
+</html>

@@ -1,17 +1,28 @@
+/* ===== IDIOMA ===== */
+const botonIdioma = document.getElementById("btn-idioma");
+
+function traducir(espanol, ingles) {
+    if (botonIdioma.innerHTML === "ES") {
+        return ingles;
+    } else {
+        return espanol;
+    }
+}
+
 /* ===== MENÚ ===== */
 const botonMenu = document.getElementById("btn-menu");
 const menu = document.getElementById("menu");
-const enlaces = document.querySelectorAll(".menu a");
+const enlaces = document.querySelectorAll(".menu ul a");
 
 function cerrarMenu() {
     menu.className = "menu";
-    botonMenu.innerHTML = "Menú";
+    botonMenu.innerHTML = traducir("Menú", "Menu");
 }
 
 botonMenu.onclick = function () {
     if (menu.className === "menu") {
         menu.className = "menu abierto";
-        botonMenu.innerHTML = "Cerrar";
+        botonMenu.innerHTML = traducir("Cerrar", "Close");
     } else {
         cerrarMenu();
     }
@@ -34,9 +45,9 @@ function ponerTema(tema) {
     localStorage.setItem("tema", tema);
 
     if (tema === "oscuro") {
-        botonTema.innerHTML = "Modo claro";
+        botonTema.innerHTML = traducir("Modo claro", "Light mode");
     } else {
-        botonTema.innerHTML = "Modo oscuro";
+        botonTema.innerHTML = traducir("Modo oscuro", "Dark mode");
     }
 }
 
@@ -60,17 +71,17 @@ async function convertir() {
     const cantidad = document.getElementById("cantidad").value;
     const moneda = document.getElementById("moneda").value;
 
-    resultado.innerHTML = "Cargando...";
+    resultado.innerHTML = traducir("Cargando...", "Loading...");
 
     try {
         const respuesta = await fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=" + moneda);
         const datos = await respuesta.json();
         const total = cantidad * datos.rates[moneda];
 
-        resultado.innerHTML = cantidad + " € son " + total.toFixed(2) + " " + moneda;
+        resultado.innerHTML = cantidad + traducir(" € son ", " € is ") + total.toFixed(2) + " " + moneda;
     } catch (error) {
         console.log(error);
-        resultado.innerHTML = "No se ha podido consultar el cambio. Inténtalo de nuevo en unos minutos.";
+        resultado.innerHTML = traducir("No se ha podido consultar el cambio. Inténtalo de nuevo en unos minutos.", "The exchange rate is not available. Please try again in a few minutes.");
     }
 }
 
@@ -105,7 +116,7 @@ function filtrar() {
         }
     }
 
-    contador.innerHTML = "Lifehacks encontrados: " + encontrados;
+    contador.innerHTML = traducir("Lifehacks encontrados: ", "Lifehacks found: ") + encontrados;
 }
 
 buscador.oninput = filtrar;
@@ -126,7 +137,7 @@ const campos = document.querySelectorAll("#form-comparte input, #form-comparte s
 
 formComparte.onsubmit = function (evento) {
     evento.preventDefault();
-    mensajeForm.innerHTML = "¡Gracias por compartir tu truco! Esta web es una demo y no guarda tus datos.";
+    mensajeForm.innerHTML = traducir("¡Gracias por compartir tu truco! Esta web es una demo y no guarda tus datos.", "Thanks for sharing your tip! This website is a demo and does not save your data.");
 
     for (let i = 0; i < campos.length; i++) {
         campos[i].value = "";
