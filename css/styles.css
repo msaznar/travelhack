@@ -11,6 +11,9 @@
     --color-borde: #BDBDBD;
     --color-fondo: #F5F5F5;
     --color-caja: #FFFFFF;
+    --color-claro: #FFFFFF;
+    --color-ok: #2E7D32;
+    --color-error: #C62828;
 
     --fuente-titulos: "Montserrat", sans-serif;
     --fuente-texto: "Open Sans", sans-serif;
@@ -180,6 +183,152 @@ button:hover {
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* ===== MAIN ===== */
+main {
+    display: grid;
+    grid-template-columns: 100%;
+}
+
+#conversor, #lifehacks, #precios, #comparte {
+    width: 100%;
+    max-width: 70rem;
+    margin: 0 auto;
+    scroll-margin-top: 3rem;
+}
+
+/* ===== FORMULARIOS ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-s);
+    max-width: 40rem;
+    margin-bottom: var(--espacio-m);
+    padding: var(--espacio-m);
+    background-color: var(--color-caja);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--espacio-s);
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    color: var(--color-texto);
+    background-color: var(--color-caja);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio);
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-primario);
+    box-shadow: var(--sombra);
+}
+
+form input:valid, form select:valid, form textarea:valid {
+    border-color: var(--color-ok);
+}
+
+form input:focus:invalid, form select:focus:invalid, form textarea:focus:invalid {
+    border-color: var(--color-error);
+}
+
+form:invalid .boton {
+    opacity: 0.6;
+}
+
+#resultado, #mensaje-form {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* ===== LIFEHACKS ===== */
+.categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-s);
+    margin: var(--espacio-m) 0;
+}
+
+.categoria.activa {
+    color: var(--color-claro);
+    background-color: var(--color-primario);
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-m);
+}
+
+.tarjeta {
+    padding: var(--espacio-m);
+    background-color: var(--color-caja);
+    border-left: 5px solid var(--color-acento);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.icono {
+    font-size: 2rem;
+}
+
+/* ===== TABLA ===== */
+.tabla-zona {
+    overflow-x: auto;
+    margin-bottom: var(--espacio-m);
+}
+
+table {
+    width: 100%;
+    min-width: 35rem;
+    border-collapse: collapse;
+    background-color: var(--color-caja);
+}
+
+caption {
+    padding: var(--espacio-s);
+    font-weight: bold;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+th {
+    color: var(--color-claro);
+    background-color: var(--color-primario);
+}
+
+tr:nth-child(odd) {
+    background-color: var(--color-fondo);
+}
+
+/* ===== FOOTER ===== */
+.pie {
+    padding: var(--espacio-l) var(--espacio-m);
+    text-align: center;
+    color: var(--color-claro);
+    background-color: var(--color-primario-oscuro);
+}
+
+.pie a {
+    color: var(--color-claro);
+}
+
 /* ===== ESCRITORIO ===== */
 @media (min-width: 768px) {
     #btn-menu {
@@ -210,5 +359,20 @@ button:hover {
         width: 30%;
         border-top: none;
         border-left: 3px dashed var(--color-borde);
+    }
+
+    .lifehacks-zona {
+        display: grid;
+        grid-template-columns: 16rem 1fr;
+        align-items: start;
+        gap: var(--espacio-l);
+    }
+
+    .categorias {
+        flex-direction: column;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr 1fr;
     }
 }
