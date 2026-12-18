@@ -78,3 +78,43 @@ formConversor.onsubmit = function (evento) {
     evento.preventDefault();
     convertir();
 };
+
+/* ===== BUSCADOR Y FILTROS ===== */
+const buscador = document.getElementById("buscador");
+const botones = document.querySelectorAll(".categoria");
+const tarjetas = document.querySelectorAll(".tarjeta");
+const contador = document.getElementById("contador");
+let categoria = "todas";
+
+function filtrar() {
+    const texto = buscador.value.toLowerCase();
+    let encontrados = 0;
+
+    for (let i = 0; i < tarjetas.length; i++) {
+        const titulo = tarjetas[i].querySelector("h3").innerHTML.toLowerCase();
+        const truco = tarjetas[i].querySelector("p").innerHTML.toLowerCase();
+
+        const coincideTexto = titulo.includes(texto) || truco.includes(texto);
+        const coincideCategoria = categoria === "todas" || tarjetas[i].className === "tarjeta " + categoria;
+
+        if (coincideTexto && coincideCategoria) {
+            tarjetas[i].style.display = "block";
+            encontrados = encontrados + 1;
+        } else {
+            tarjetas[i].style.display = "none";
+        }
+    }
+
+    contador.innerHTML = "Lifehacks encontrados: " + encontrados;
+}
+
+buscador.oninput = filtrar;
+
+for (let i = 0; i < botones.length; i++) {
+    botones[i].onclick = function () {
+        document.querySelector(".categoria.activa").className = "categoria";
+        botones[i].className = "categoria activa";
+        categoria = botones[i].value;
+        filtrar();
+    };
+}
