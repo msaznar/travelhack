@@ -51,3 +51,30 @@ botonTema.onclick = function () {
 if (localStorage.getItem("tema") === "oscuro") {
     ponerTema("oscuro");
 }
+
+/* ===== CONVERSOR ===== */
+const formConversor = document.getElementById("form-conversor");
+const resultado = document.getElementById("resultado");
+
+async function convertir() {
+    const cantidad = document.getElementById("cantidad").value;
+    const moneda = document.getElementById("moneda").value;
+
+    resultado.innerHTML = "Cargando...";
+
+    try {
+        const respuesta = await fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=" + moneda);
+        const datos = await respuesta.json();
+        const total = cantidad * datos.rates[moneda];
+
+        resultado.innerHTML = cantidad + " € son " + total.toFixed(2) + " " + moneda;
+    } catch (error) {
+        console.log(error);
+        resultado.innerHTML = "No se ha podido consultar el cambio. Inténtalo de nuevo en unos minutos.";
+    }
+}
+
+formConversor.onsubmit = function (evento) {
+    evento.preventDefault();
+    convertir();
+};
