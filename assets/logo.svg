@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="202 202 620 620">
+    <!-- Fondo azul -->
+    <rect x="202" y="202" width="620" height="620" rx="122" fill="#3F51B5"/>
+
+    <!-- Asa, ruedas y maleta -->
+    <rect x="434" y="319" width="156" height="100" rx="34" fill="none" stroke="white" stroke-width="33"/>
+    <rect x="347" y="680" width="60" height="42" rx="12" fill="white"/>
+    <rect x="617" y="680" width="60" height="42" rx="12" fill="white"/>
+    <rect x="301" y="382" width="422" height="318" rx="38" fill="white"/>
+
+    <!-- Esquinas -->
+    <g fill="none" stroke="#3F51B5" stroke-width="17">
+        <polyline points="301,449 336,449 367,418 367,382"/>
+        <polyline points="723,449 688,449 657,418 657,382"/>
+        <polyline points="301,633 336,633 367,664 367,700"/>
+        <polyline points="723,633 688,633 657,664 657,700"/>
+    </g>
+
+    <!-- Moneda y símbolo del euro -->
+    <circle cx="512" cy="541" r="111" fill="#FF9800"/>
+    <g fill="none" stroke="white">
+        <path d="M555 491 A62 62 0 1 0 555 591" stroke-width="22"/>
+        <path d="M440 526 H543 M440 555 H533" stroke-width="16"/>
+    </g>
+</svg>
