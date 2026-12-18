@@ -118,3 +118,17 @@ for (let i = 0; i < botones.length; i++) {
         filtrar();
     };
 }
+
+/* ===== FORMULARIO COMPARTE ===== */
+const formComparte = document.getElementById("form-comparte");
+const mensajeForm = document.getElementById("mensaje-form");
+const campos = document.querySelectorAll("#form-comparte input, #form-comparte select, #form-comparte textarea");
+
+formComparte.onsubmit = function (evento) {
+    evento.preventDefault();
+    mensajeForm.innerHTML = "¡Gracias por compartir tu truco! Esta web es una demo y no guarda tus datos.";
+
+    for (let i = 0; i < campos.length; i++) {
+        campos[i].value = "";
+    }
+};
