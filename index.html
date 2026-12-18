@@ -28,11 +28,38 @@
     </header>
     <main>
         <section id="inicio">
-            <h1>Europa cabe en tu presupuesto</h1>
+            <div class="embarque">
+                <div class="embarque-datos">
+                    <h1>Europa cabe en tu presupuesto</h1>
+                    <p>Trucos para viajar más y gastar menos.</p>
+                    <p><strong>De:</strong> casa</p>
+                    <p><strong>A:</strong> Europa</p>
+                </div>
+                <div class="embarque-talon">
+                    <p><strong>Presupuesto:</strong> bajo</p>
+                    <a href="#lifehacks" class="boton">Ver lifehacks</a>
+                </div>
+            </div>
         </section>
 
         <section id="conversor">
             <h2>¿Cuánto vale tu dinero?</h2>
+            <form id="form-conversor">
+                <label for="cantidad">Cantidad en euros</label>
+                <input type="number" id="cantidad" min="1" value="10" required>
+                <label for="moneda">País de destino</label>
+                <select id="moneda" required>
+                    <option value="">Elige un país</option>
+                    <option value="GBP">Reino Unido (libra)</option>
+                    <option value="CHF">Suiza (franco)</option>
+                    <option value="CZK">Chequia (corona)</option>
+                    <option value="PLN">Polonia (esloti)</option>
+                    <option value="HUF">Hungría (florín)</option>
+                    <option value="SEK">Suecia (corona)</option>
+                </select>
+                <button type="submit" class="boton">Convertir</button>
+            </form>
+            <p id="resultado" aria-live="polite">Elige un país para ver el cambio.</p>
         </section>
 
         <section id="lifehacks">
