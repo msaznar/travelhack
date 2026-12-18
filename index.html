@@ -64,6 +64,27 @@
 
         <section id="lifehacks">
             <h2>Lifehacks de viaje</h2>
+            <div class="lifehacks-zona">
+                <aside class="filtros">
+                    <label for="buscador">Buscar un lifehack</label>
+                    <input type="search" id="buscador" placeholder="Ej.:tren,hostal...">
+                    <div class="categorias">
+                        <button type="button" class="categoria activa" data-categoria="todas">Todas</button>
+                        <button type="button" class="categoria" data-categoria="ahorro">Ahorro</button>
+                        <button type="button" class="categoria" data-categoria="alojamiento">Alojamiento</button>
+                        <button type="button" class="categoria" data-categoria="transporte">Transporte</button>
+                        <button type="button" class="categoria" data-categoria="documentos">Documentos</button>
+                        <button type="button" class="categoria" data-categoria="locales">Consejos locales</button>
+                    </div>
+                </aside>
+                <div class="tarjetas" id="tarjetas">
+                    <article class="tarjeta" data-categoria="ahorro">
+                        <span class="icono" aria-hidden="true">💳</span>
+                        <h3>Paga en la moneda local</h3>
+                        <p>Si el datáfono te pregunta, elige la moneda del país y no euros: el cambio suele salir mejor.</p>
+                    </article>  
+                </div> 
+            </div>
         </section>
 
         <section id="precios">
